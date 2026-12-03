@@ -95,7 +95,6 @@ function renderWallpaper() {
     canvas.hidden = true;
     requestAnimationFrame(() => photo.classList.add('ready'));
     setTheme('dark');
-    $('#credit').textContent = 'Your photo';
     return;
   }
 
@@ -111,7 +110,7 @@ function renderWallpaper() {
   });
   canvas.classList.add('ready');
   setTheme(sketch ? 'light' : 'dark');
-  $('#credit').textContent = `${sc.name} · ${sketch ? 'sketched' : 'painted'}`;
+  $('#btn-shuffle').title = `${sc.name} (${sketch ? 'sketched' : 'painted'}). Press W for a new one`;
 }
 
 function shuffleWallpaper() {
@@ -171,11 +170,27 @@ function renderGreeting() {
   $('#greeting').textContent = name ? `${hello}, ${name}.` : `${hello}.`;
 
   const { open, total } = taskCounts();
+  // A different, gentle line each day, but steady while the day lasts.
+  const pick = (lines) => lines[dayNumber() % lines.length];
   let line;
-  if (total === 0) line = 'What would make today a good day?';
-  else if (open === 0) line = "Everything's done. Go enjoy the rest of your day.";
-  else if (open === 1) line = 'One thing left on your list today.';
-  else line = `You have ${open} things planned for today.`;
+  if (total === 0) {
+    line = pick([
+      "What's one thing that would make today feel good?",
+      'A fresh page. What comes first?',
+      'Start small. One thing is enough.',
+      'No plans yet, and that’s okay.',
+    ]);
+  } else if (open === 0) {
+    line = pick([
+      'All done. Go get some fresh air.',
+      'Everything’s ticked off. Well done, really.',
+      'List cleared. The rest of the day is yours.',
+    ]);
+  } else if (open === 1) {
+    line = 'Just one thing left. You’ve got this.';
+  } else {
+    line = `${open} things on your list today. One at a time.`;
+  }
   $('#subline').textContent = line;
 }
 
@@ -353,8 +368,8 @@ function renderTimer() {
   $('#ring-fg').style.strokeDashoffset = String(RING_C * (1 - rem / total));
   $('#timer-main').textContent = t.state === 'running' ? 'Pause' : t.state === 'paused' ? 'Resume' : 'Start';
   $('#timer-cycle').textContent = t.mode === 'work'
-    ? `Session ${((t.cycle || 0) % every) + 1} of ${every}`
-    : 'Breathe. Stretch. Look away.';
+    ? `round ${((t.cycle || 0) % every) + 1} of ${every}`
+    : 'stand up, stretch, sip some water';
 
   document.title = t.state === 'running' ? `${fmt(rem)} · ${MODE_LABELS[t.mode]}` : 'New Tab';
 

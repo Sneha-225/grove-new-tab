@@ -227,12 +227,6 @@ button { cursor: pointer; }
 .ghost:hover { background: var(--hover); }
 .ghost svg { width: 17px; height: 17px; }
 
-/* footer credit */
-.credit {
-  position: fixed; left: 24px; bottom: 18px; z-index: 3;
-  font-size: 12px; color: var(--fg-dim); text-shadow: var(--text-shadow);
-}
-
 /* ---------- rhythm tab + drawer ---------- */
 .rhythm-tab {
   position: fixed; right: 0; top: 50%; z-index: 6; transform: translateY(-50%);
@@ -385,3 +379,134 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* =========================================================
+   Human touch: paper notes, handwriting, hand-drawn marks
+   ========================================================= */
+
+@font-face {
+  font-family: "Caveat";
+  src: url("../fonts/Caveat.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: block;
+}
+
+:root {
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  --paper: #fbf7ee;
+  --ink: #2d2a26;
+  --ink-dim: rgba(45, 42, 38, .62);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Anything that sits on paper uses dark ink, whatever the wallpaper. */
+.card, .drawer, .sheet, .rhythm-tab {
+  --fg: var(--ink);
+  --fg-dim: var(--ink-dim);
+  --line: rgba(45, 42, 38, .14);
+  --hover: rgba(45, 42, 38, .055);
+  --input: transparent;
+  --glass-strong: #fff;
+  --accent: #2f7a50;
+  --on-accent: #fff;
+  --break: #3a78ad;
+  --h0: rgba(45, 42, 38, .07);
+  --h1: #d3ebc9;
+  --h2: #98d19b;
+  --h3: #52a768;
+  --h4: #2a6f41;
+  color: var(--ink);
+  background: var(--paper-grain), var(--paper);
+  backdrop-filter: none;
+}
+
+/* hero */
+.date { font-family: var(--hand); font-size: 26px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.clock { font-weight: 250; }
+.greeting { font-family: var(--hand); font-weight: 600; font-size: clamp(44px, 5vw, 64px); line-height: 1.05; }
+.subline { font-size: 18px; }
+
+/* paper cards, pinned with tape */
+.card {
+  position: relative;
+  border: 0;
+  border-radius: 6px 8px 7px 5px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .08), 0 18px 30px -14px rgba(0, 0, 0, .45);
+  padding: 30px 26px 24px;
+}
+.tasks-card { transform: rotate(-.7deg); }
+.timer-card { transform: rotate(.6deg); }
+.card::before {
+  content: ""; position: absolute; top: -13px; left: 50%; width: 108px; height: 28px;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background: rgba(236, 222, 186, .78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+  clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%);
+}
+.timer-card::before { transform: translateX(-50%) rotate(3deg); background: rgba(198, 222, 210, .8); }
+
+.card h2 { font-family: var(--hand); font-size: 34px; font-weight: 700; line-height: 1; }
+.count { font-family: var(--hand); font-size: 20px; }
+.progress { height: 6px; background: rgba(45, 42, 38, .08); border-radius: 6px; }
+
+/* writing line instead of a boxed input */
+.task-form input {
+  height: 44px; padding: 0 4px; border: 0; border-bottom: 2px solid rgba(45, 42, 38, .25);
+  border-radius: 0; font-family: var(--hand); font-size: 24px;
+}
+.task-form input:focus { border-bottom-color: var(--accent); }
+.task-form button { border-radius: 50% 46% 52% 48%; }
+
+/* ruled notebook rows */
+.task-list { margin-top: 6px; }
+.task { border-radius: 0; border-bottom: 1px solid rgba(70, 110, 170, .2); padding: 6px 4px; min-height: 44px; }
+.task:hover { background: rgba(255, 236, 150, .25); }
+.task .text { font-family: var(--hand); font-size: 24px; line-height: 1.15; }
+.task.done .text {
+  color: var(--ink-dim);
+  text-decoration: line-through; text-decoration-thickness: 2px;
+  text-decoration-color: rgba(47, 122, 80, .75);
+}
+.task .check {
+  width: 24px; height: 24px; border: 0; border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d2a26' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12.5 2.6c4.9.3 9 3.6 8.8 9.1-.2 5.3-4.3 9.4-9.6 9.2C6.4 20.7 2.6 16.8 2.9 11.6 3.1 6.7 6.9 2.9 11.6 3.1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.task .check:checked {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 2.6c4.9.3 9 3.6 8.8 9.1-.2 5.3-4.3 9.4-9.6 9.2C6.4 20.7 2.6 16.8 2.9 11.6 3.1 6.7 6.9 2.9 11.6 3.1' stroke='%232d2a26' stroke-width='1.6'/%3E%3Cpath d='M6.5 12.5c1.6 1.2 2.8 2.6 3.7 4.3 2.3-4.6 5.4-8.4 9.6-11.6' stroke='%232f7a50' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.task .check:checked::after { display: none; }
+.tag { font-family: var(--hand); font-size: 17px; background: rgba(255, 214, 120, .45); color: var(--ink); border-radius: 3px; transform: rotate(-2deg); }
+.empty { font-family: var(--hand); font-size: 23px; line-height: 1.3; }
+
+/* timer */
+.modes { background: none; padding: 0; gap: 6px; justify-content: center; }
+.modes button { flex: none; font-family: var(--hand); font-size: 23px; padding: 2px 10px 8px; border-radius: 0; }
+.modes button.active {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6c15-3 30-4 48-2.5S82 6 98 3.5' fill='none' stroke='%232f7a50' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 9px no-repeat;
+  box-shadow: none; color: var(--ink);
+}
+.timer-card:not([data-mode="work"]) .modes button.active { filter: hue-rotate(75deg); }
+.ring-bg { stroke: rgba(45, 42, 38, .18); stroke-dasharray: 1.5 7; stroke-linecap: round; stroke-width: 4; }
+.time { font-family: var(--font-serif); font-weight: 400; font-size: 50px; }
+.cycle { font-family: var(--hand); font-size: 20px; }
+.primary { font-family: var(--hand); font-size: 25px; font-weight: 700; border-radius: 26px 30px 24px 28px; }
+.ghost { border-color: rgba(45, 42, 38, .2); }
+
+/* side tab: a little paper flag */
+.rhythm-tab { border: 0; font-family: var(--hand); font-size: 20px; font-weight: 600; letter-spacing: 0; box-shadow: -4px 6px 16px -6px rgba(0, 0, 0, .35); }
+.rhythm-tab:hover { background: var(--paper-grain), #fff; }
+
+/* drawer + dialogs on paper */
+.drawer { border-left: 0; }
+.drawer h2, .sheet h2 { font-family: var(--hand); font-size: 40px; font-weight: 700; }
+.drawer h3 { font-family: var(--hand); font-size: 25px; font-weight: 700; }
+.panel, .stat { background: rgba(255, 255, 255, .55); border: 1px solid rgba(45, 42, 38, .08); }
+.stat .v { font-family: var(--font-serif); font-weight: 500; }
+.insight { font-family: var(--hand); font-size: 21px; line-height: 1.2; }
+.welcome h2 { font-size: 46px; }
+.welcome-sub { font-size: 16px; }
+.seg button.active { background: var(--accent); }
+.sheet .field > input, .sheet .nums input { background: #fff; }
+
+.drawer .icon-btn, .sheet .icon-btn { background: transparent; border-color: rgba(45, 42, 38, .15); backdrop-filter: none; }
+.drawer .icon-btn:hover, .sheet .icon-btn:hover { background: rgba(45, 42, 38, .06); }

@@ -264,10 +264,22 @@ function drawClouds(env) {
     const cx = W * (0.05 + r() * 0.9), cy = H * (0.1 + r() * 0.22), s = W * (0.05 + r() * 0.06);
     const puffs = [];
     for (let k = 0; k < 6; k++) {
-      puffs.push([cx + (k - 2.5) * s * 0.35, cy - Math.sin((k / 5) * Math.PI) * s * 0.22 - r() * s * 0.08, s * (0.18 + r() * 0.14)]);
+      puffs.push([cx + (k - 2.5) * s * 0.3, cy - Math.sin((k / 5) * Math.PI) * s * 0.18 - r() * s * 0.05, s * (0.13 + Math.sin((k / 5) * Math.PI) * 0.12 + r() * 0.04)]);
     }
-    ctx.fillStyle = sketch ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.82)';
-    puffs.forEach(([px, py, pr]) => { ctx.beginPath(); ctx.arc(px, py, pr, 0, TAU); ctx.fill(); });
+    // One merged shape (puffs + flat base) so overlapping puffs don't show as grey bubbles.
+    const shape = new Path2D();
+    puffs.forEach(([px, py, pr]) => { shape.moveTo(px + pr, py); shape.arc(px, py, pr, 0, TAU); });
+    const left = puffs[0][0], right = puffs[puffs.length - 1][0];
+    shape.rect(left, cy - s * 0.12, right - left, s * 0.2);
+    if (!sketch) {
+      const g = ctx.createLinearGradient(0, cy - s * 0.5, 0, cy + s * 0.1);
+      g.addColorStop(0, 'rgba(255,255,255,0.95)');
+      g.addColorStop(1, 'rgba(232,240,248,0.85)');
+      ctx.fillStyle = g;
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    }
+    ctx.fill(shape);
     if (sketch) {
       puffs.forEach(([px, py, pr]) => {
         const pts = [];

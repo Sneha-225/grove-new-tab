@@ -73,4 +73,4 @@ In preview mode, data is saved to `localStorage`.
 
 ## License
 
-MIT
+MIT. The bundled Caveat handwriting font is © The Caveat Project Authors, used under the SIL Open Font License (see `fonts/OFL-Caveat.txt`).

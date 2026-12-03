@@ -41,18 +41,18 @@
     <section class="cards">
       <article class="card tasks-card" aria-labelledby="tasks-title">
         <header class="card-head">
-          <h2 id="tasks-title">Today</h2>
+          <h2 id="tasks-title">Today's list</h2>
           <span class="count" id="task-count"></span>
         </header>
         <div class="progress" aria-hidden="true"><span id="task-progress"></span></div>
         <form id="task-form" class="task-form">
-          <input id="task-input" maxlength="140" placeholder="Add something to do…" aria-label="New task" autocomplete="off">
+          <input id="task-input" maxlength="140" placeholder="write something down…" aria-label="New task" autocomplete="off">
           <button type="submit" aria-label="Add task">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
         </form>
         <ul id="task-list" class="task-list"></ul>
-        <p class="empty" id="task-empty">Nothing planned yet.<br>What's the one thing that would make today feel good?</p>
+        <p class="empty" id="task-empty">Nothing here yet.<br>Write down the one thing that matters today.</p>
       </article>
 
       <article class="card timer-card" id="timer-card" data-mode="work" aria-label="Pomodoro timer">
@@ -84,11 +84,9 @@
     </section>
   </main>
 
-  <footer class="credit" id="credit"></footer>
-
   <button class="rhythm-tab" id="rhythm-tab" aria-label="Open your productivity rhythm">
     <span class="mini-squares"><i></i><i></i><i></i></span>
-    <span>Your rhythm</span>
+    <span>your rhythm</span>
   </button>
 
   <div class="backdrop" id="backdrop"></div>
@@ -96,7 +94,7 @@
     <header class="drawer-head">
       <div>
         <h2>Your rhythm</h2>
-        <p>Tasks finished and focus sessions, last 26 weeks</p>
+        <p>Every square is a day. The greener it is, the more you got done.</p>
       </div>
       <button class="icon-btn" id="drawer-close" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -120,7 +118,7 @@
     </section>
 
     <section class="panel">
-      <h3>When you focus</h3>
+      <h3>When you focus best</h3>
       <div class="hours" id="hours"></div>
       <div class="hours-axis"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div>
       <p class="insight" id="insight-hour"></p>
@@ -191,8 +189,8 @@
       <div class="leaf" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg>
       </div>
-      <h2 id="welcome-title">Welcome to Grove</h2>
-      <p class="welcome-sub">A calm new tab with everything for your day in one place.</p>
+      <h2 id="welcome-title">Hello there!</h2>
+      <p class="welcome-sub">Grove keeps your day in one calm place: your list, a focus timer and a bit of nature every time you open a tab.</p>
       <label class="field">
         <span class="label">What should we call you?</span>
         <input id="welcome-name" maxlength="40" placeholder="Your first name" required>
